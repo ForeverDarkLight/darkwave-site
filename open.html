@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark">
+  <title>Открыть в Darkwave</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; min-height: 100svh; display: grid; place-items: center; padding: 20px; background: #101015; color: #faf8f4; font: 16px/1.5 system-ui,sans-serif }
+    main { width: min(100%, 28rem); padding: 32px; border: 1px solid #44404a; border-radius: 20px; background: #201e25 }
+    h1 { margin: 0 0 20px; font-size: 1.65rem }
+    a { color: #d7cdff }
+    .action { display: inline-block; padding: 10px 18px; border-radius: 10px; background: #d7cdff; color: #201728; font-weight: 650; text-decoration: none }
+    [hidden] { display: none }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 id="title">Ссылка Darkwave</h1>
+    <a class="action" id="open" hidden>Открыть в Darkwave</a>
+    <p id="message">Для открытия ссылки включи JavaScript.</p>
+    <a href="./">Скачать Darkwave</a>
+  </main>
+  <script>
+    function render() {
+      const path = location.hash.slice(1);
+      const uuid = '[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}';
+      const valid = new RegExp('^(?:(?:room|profile)/' + uuid + '|invite/[A-Z0-9]{6})$').test(path);
+      const profile = path.startsWith('profile/');
+      const open = document.getElementById('open');
+      open.hidden = !valid;
+      open.removeAttribute('href');
+      if (valid) open.href = 'darkwave://open/' + path;
+      document.getElementById('title').textContent = valid ? (profile ? 'Профиль Darkwave' : 'Приглашение в комнату') : 'Некорректная ссылка';
+      open.textContent = profile ? 'Открыть профиль' : 'Войти в комнату';
+      document.getElementById('message').textContent = valid ? 'Если плеер ещё не установлен, скачай его и открой ссылку снова.' : 'Попроси отправителя скопировать ссылку ещё раз.';
+    }
+    render();
+    window.addEventListener('hashchange', render);
+  </script>
+</body>
+</html>

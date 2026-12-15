@@ -157,12 +157,34 @@ body::before{background:radial-gradient(ellipse at 86% 55%,#1b101d 0,transparent
 .shot{box-shadow:0 30px 48px -26px rgba(0,0,0,.85),0 20px 38px -19px rgba(242,141,169,.32)}
 .shot-hero::before{inset:35% 8% -5%;background:radial-gradient(ellipse at 50% 90%,rgba(242,141,169,.22),transparent 72%);filter:blur(24px)}
 
-.screens-heading{font-size:clamp(23px,3vw,34px);margin-top:54px}
-.gallery-android{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:18px}
-.gallery-android .shot{aspect-ratio:581 / 1280}
-.gallery-android .shot img{object-fit:contain}
+/* Android platform feature */
+#android{padding:24px 0 64px;scroll-margin-top:76px}
+.android-shell{--android-accent:#bbf681;border:1px solid #39482d;border-radius:28px;background:radial-gradient(ellipse at 86% 30%,#243521,transparent 58%),linear-gradient(145deg,#141b14,#100f17 82%);overflow:hidden}
+.android-hero{display:grid;grid-template-columns:1fr .95fr;align-items:center;gap:clamp(20px,4vw,48px);padding:clamp(24px,5vw,64px)}
+.android-copy{min-width:0}
+.android-label{color:var(--android-accent);display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+.android-label span{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 14px currentColor}
+#android-title{font-size:clamp(32px,5vw,62px);line-height:1.04;letter-spacing:-.04em;margin:0 0 18px;text-wrap:balance}
+.android-lead{max-width:37ch;font-size:clamp(15px,1.65vw,19px);color:#c8cebf}
+.android-highlights{list-style:none;display:flex;flex-wrap:wrap;gap:7px;margin:20px 0 25px}
+.android-highlights li{border:1px solid #485642;background:#d3edb30a;padding:4px 10px;border-radius:999px;color:#e3ecd9;font-size:12px}
+.btn.android-download{color:#15200c;background:var(--android-accent);border-color:transparent;flex-wrap:wrap}
+.btn.android-download:hover{background:#d2ffab}
+.android-download .js-apk-ver-btn{opacity:.68;font-size:12px}
+.android-phones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:clamp(10px,2vw,22px);width:min(100%,410px);margin-inline:auto}
+.android-phones .shot{aspect-ratio:581 / 1280;border-radius:clamp(14px,2.4vw,27px);border:2px solid #64755a;box-shadow:0 18px 34px #0008;background:#111b10}
+.android-phones .shot img,.gallery-android .shot img{object-fit:contain}
+.android-phones .shot:nth-child(2){margin-top:clamp(13px,3vw,34px)}
+.android-more{padding:15px clamp(24px,5vw,64px) 20px;border-top:1px solid #43513e;background:#11171188}
+.android-more summary{cursor:pointer;width:fit-content;color:#d9ebcb;font-size:14px;font-weight:650}
+.android-more summary:focus-visible{outline:2px solid var(--android-accent);outline-offset:4px}
+.gallery-android{grid-template-columns:repeat(5,minmax(0,1fr));margin:18px 0 6px;gap:14px}
+.gallery-android .shot{aspect-ratio:581 / 1280;box-shadow:none}
+.gallery-android strong{font-size:15px}
+.gallery-android span{font-size:12px}
 @media(max-width:850px){.gallery-android{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:600px){.gallery-android{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.gallery-android strong{font-size:15px}.gallery-android span{font-size:12px}.screens-heading{margin-top:36px}}
+@media(max-width:700px){#android{padding-bottom:44px}.android-hero{grid-template-columns:1fr;gap:26px}.android-phones{max-width:330px}.android-lead{max-width:44ch}}
+@media(max-width:450px){.gallery-android{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.android-hero{padding:22px 18px}.android-more{padding-inline:18px}.android-shell{border-radius:20px}}
 </style>
 </head>
 <body>
@@ -173,6 +195,7 @@ body::before{background:radial-gradient(ellipse at 86% 55%,#1b101d 0,transparent
     <div class="links">
       <a href="#features" class="hide-m">Возможности</a>
       <a href="#screens" class="hide-m">Скриншоты</a>
+      <a href="#android" class="hide-m">Android</a>
       <a class="btn primary" href="#download" style="padding:9px 18px;color:#fff">Скачать</a>
     </div>
   </div>
@@ -254,11 +277,44 @@ body::before{background:radial-gradient(ellipse at 86% 55%,#1b101d 0,transparent
   </div>
 </section>
 
+<section id="android" aria-labelledby="android-title">
+  <div class="wrap android-shell">
+    <div class="android-hero">
+      <div class="android-copy">
+        <p class="android-label"><span aria-hidden="true"></span> Мобильная версия</p>
+        <h2 id="android-title">Darkwave для Android</h2>
+        <p class="android-lead">Слушай «Мою волну» по дороге, сохраняй музыку офлайн и заходи в комнаты друзей прямо с телефона.</p>
+        <ul class="android-highlights" aria-label="Возможности Android">
+          <li>«Моя волна»</li><li>Тексты песен</li><li>Офлайн</li>
+        </ul>
+        <a class="btn android-download js-apk-hero" href="https://ylwuvijbserlqwnicmkk.supabase.co/storage/v1/object/public/darkwave-updates/Darkwave-1.0.8.apk">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
+          Скачать APK <span class="js-apk-ver-btn">v1.0.8</span>
+        </a>
+      </div>
+      <div class="android-phones" aria-label="Интерфейс Darkwave на Android">
+        <a class="shot android-phone" href="screenshots/android-home.webp" data-slide="13" aria-label="Увеличить скриншот: Главная на Android"><img src="screenshots/android-home.webp" width="581" height="1280" loading="lazy" decoding="async" alt="Главная страница Darkwave на Android с рекомендациями"></a>
+        <a class="shot android-phone" href="screenshots/android-player.webp" data-slide="15" aria-label="Увеличить скриншот: Плеер на Android"><img src="screenshots/android-player.webp" width="581" height="1280" loading="lazy" decoding="async" alt="Полноэкранный плеер Darkwave на Android"></a>
+      </div>
+    </div>
+    <details class="android-more">
+      <summary>Ещё 5 скриншотов Android</summary>
+      <div class="gallery gallery-android" aria-label="Другие экраны Android">
+        <figure><a class="shot" href="screenshots/android-lyrics.webp" data-slide="14" aria-label="Увеличить скриншот: Текст песни"><img src="screenshots/android-lyrics.webp" loading="lazy" decoding="async" alt="Текст песни в Darkwave"></a><figcaption><strong>Текст песни</strong><span>Синхронный текст на весь экран.</span></figcaption></figure>
+        <figure><a class="shot" href="screenshots/android-library.webp" data-slide="16" aria-label="Увеличить скриншот: Коллекция"><img src="screenshots/android-library.webp" loading="lazy" decoding="async" alt="Коллекция в Darkwave"></a><figcaption><strong>Коллекция</strong><span>Лайки и сохранённая музыка.</span></figcaption></figure>
+        <figure><a class="shot" href="screenshots/android-wave.webp" data-slide="17" aria-label="Увеличить скриншот: Моя волна"><img src="screenshots/android-wave.webp" loading="lazy" decoding="async" alt="Моя волна в Darkwave"></a><figcaption><strong>Моя волна</strong><span>Популярные и похожие треки.</span></figcaption></figure>
+        <figure><a class="shot" href="screenshots/android-profile.webp" data-slide="18" aria-label="Увеличить скриншот: Мой профиль"><img src="screenshots/android-profile.webp" loading="lazy" decoding="async" alt="Мой профиль в Darkwave"></a><figcaption><strong>Мой профиль</strong><span>Любимое и друзья на телефоне.</span></figcaption></figure>
+        <figure><a class="shot" href="screenshots/android-friend.webp" data-slide="19" aria-label="Увеличить скриншот: Профиль друга"><img src="screenshots/android-friend.webp" loading="lazy" decoding="async" alt="Профиль друга в Darkwave"></a><figcaption><strong>Профиль друга</strong><span>Музыка и вкусы друзей.</span></figcaption></figure>
+      </div>
+    </details>
+  </div>
+</section>
+
 <section id="screens" style="padding-top:20px">
   <div class="wrap">
     <div class="center reveal">
       <div class="eyebrow">Скриншоты</div>
-      <h2>Интерфейс Darkwave</h2>
+      <h2>Darkwave на Windows</h2>
       <p class="sub">Нажми на картинку, чтобы открыть её на весь экран.</p>
     </div>
     <div class="gallery"><figure><a class="shot pic-02-search" href="screenshots/02-search.webp" data-slide="1" aria-label="Увеличить скриншот: Поиск"><img src="screenshots/02-search.webp" loading="lazy" decoding="async" alt="Поиск в Darkwave"></a><figcaption><strong>Поиск</strong><span>Треки, альбомы, исполнители и история запросов.</span></figcaption></figure><figure><a class="shot pic-05-collection" href="screenshots/05-collection.webp" data-slide="4" aria-label="Увеличить скриншот: Коллекция"><img src="screenshots/05-collection.webp" loading="lazy" decoding="async" alt="Коллекция в Darkwave"></a><figcaption><strong>Коллекция</strong><span>Любимые треки, сохранённые альбомы и исполнители.</span></figcaption></figure><figure><a class="shot pic-07-discord" href="screenshots/07-discord.webp" data-slide="6" aria-label="Увеличить скриншот: Статус в Discord"><img src="screenshots/07-discord.webp" loading="lazy" decoding="async" alt="Статус в Discord в Darkwave"></a><figcaption><strong>Discord</strong><span>Обложка, название и прогресс трека в профиле.</span></figcaption></figure>
@@ -267,16 +323,6 @@ body::before{background:radial-gradient(ellipse at 86% 55%,#1b101d 0,transparent
       <figure><a class="shot" href="screenshots/11-audio.webp" data-slide="10" aria-label="Увеличить скриншот: Настройки звука"><img src="screenshots/11-audio.webp" loading="lazy" decoding="async" alt="Настройки звука в Darkwave"></a><figcaption><strong>Настройки звука</strong><span>Кроссфейд, эквалайзер и цвета плеера.</span></figcaption></figure>
       <figure><a class="shot" href="screenshots/12-profile.webp" data-slide="11" aria-label="Увеличить скриншот: Профиль"><img src="screenshots/12-profile.webp" loading="lazy" decoding="async" alt="Профиль в Darkwave"></a><figcaption><strong>Профиль</strong><span>Любимые треки, жанры и топ исполнителей.</span></figcaption></figure>
       <figure><a class="shot" href="screenshots/13-friends.webp" data-slide="12" aria-label="Увеличить скриншот: Друзья"><img src="screenshots/13-friends.webp" loading="lazy" decoding="async" alt="Друзья в Darkwave"></a><figcaption><strong>Друзья</strong><span>Список друзей и их статус.</span></figcaption></figure>
-    </div>
-    <h3 class="screens-heading" id="android-screens">Darkwave на Android</h3>
-    <div class="gallery gallery-android" aria-labelledby="android-screens">
-      <figure><a class="shot" href="screenshots/android-home.webp" data-slide="13" aria-label="Увеличить скриншот: Главная на Android"><img src="screenshots/android-home.webp" loading="lazy" decoding="async" alt="Главная на Android в Darkwave"></a><figcaption><strong>Главная на Android</strong><span>Рекомендации и популярные треки.</span></figcaption></figure>
-      <figure><a class="shot" href="screenshots/android-lyrics.webp" data-slide="14" aria-label="Увеличить скриншот: Текст песни"><img src="screenshots/android-lyrics.webp" loading="lazy" decoding="async" alt="Текст песни в Darkwave"></a><figcaption><strong>Текст песни</strong><span>Синхронный текст на весь экран.</span></figcaption></figure>
-      <figure><a class="shot" href="screenshots/android-player.webp" data-slide="15" aria-label="Увеличить скриншот: Плеер"><img src="screenshots/android-player.webp" loading="lazy" decoding="async" alt="Плеер в Darkwave"></a><figcaption><strong>Плеер</strong><span>Обложка, очередь и управление.</span></figcaption></figure>
-      <figure><a class="shot" href="screenshots/android-library.webp" data-slide="16" aria-label="Увеличить скриншот: Коллекция"><img src="screenshots/android-library.webp" loading="lazy" decoding="async" alt="Коллекция в Darkwave"></a><figcaption><strong>Коллекция</strong><span>Лайки и сохранённая музыка.</span></figcaption></figure>
-      <figure><a class="shot" href="screenshots/android-wave.webp" data-slide="17" aria-label="Увеличить скриншот: Моя волна"><img src="screenshots/android-wave.webp" loading="lazy" decoding="async" alt="Моя волна в Darkwave"></a><figcaption><strong>Моя волна</strong><span>Популярные и похожие треки.</span></figcaption></figure>
-      <figure><a class="shot" href="screenshots/android-profile.webp" data-slide="18" aria-label="Увеличить скриншот: Мой профиль"><img src="screenshots/android-profile.webp" loading="lazy" decoding="async" alt="Мой профиль в Darkwave"></a><figcaption><strong>Мой профиль</strong><span>Любимое и друзья на телефоне.</span></figcaption></figure>
-      <figure><a class="shot" href="screenshots/android-friend.webp" data-slide="19" aria-label="Увеличить скриншот: Профиль друга"><img src="screenshots/android-friend.webp" loading="lazy" decoding="async" alt="Профиль друга в Darkwave"></a><figcaption><strong>Профиль друга</strong><span>Музыка и вкусы друзей.</span></figcaption></figure>
     </div>
   </div>
 </section>
